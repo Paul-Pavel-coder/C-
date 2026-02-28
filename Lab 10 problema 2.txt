@@ -1,0 +1,128 @@
+#include <iostream>
+using namespace std;
+
+class Student {
+private:
+    string numele;
+    int nr_note;
+    int* note;
+
+public:
+    // Constructor
+    Student(string nume = "AAA", int nr_denote = 0, int nota = 0) {
+        numele = nume;
+        nr_note = nr_denote;
+        if (nr_note > 0) {
+            note = new int[nr_note];
+            for (int i = 0; i < nr_note; i++) {
+                note[i] = nota;
+            }
+        }
+        else {
+            note = nullptr;
+        }
+    }
+
+    // Constructor de copiere
+    Student(const Student& alt) {
+        numele = alt.numele;
+        nr_note = alt.nr_note;
+        if (alt.note != nullptr && nr_note > 0) {
+            note = new int[nr_note];
+            for (int i = 0; i < nr_note; i++) {
+                note[i] = alt.note[i];
+            }
+        }
+        else {
+            note = nullptr;
+        }
+    }
+
+    // Operator de atribuire
+    Student& operator=(const Student& alt) {
+        if (this != &alt) {
+            delete[] note; // elibereaz? memoria existent?
+
+            numele = alt.numele;
+            nr_note = alt.nr_note;
+
+            if (alt.note != nullptr && nr_note > 0) {
+                note = new int[nr_note];
+                for (int i = 0; i < nr_note; i++) {
+                    note[i] = alt.note[i];
+                }
+            }
+            else {
+                note = nullptr;
+            }
+        }
+        return *this;
+    }
+
+    // Destructor
+    ~Student() {
+        delete[] note;
+    }
+
+    // Setteri ?i getteri
+    void setNume(string nume) {
+        numele = nume;
+    }
+
+    string getNume() const {
+        return numele;
+    }
+
+    void setNote(int* vector, int nr) {
+        delete[] note;
+        nr_note = nr;
+        if (nr > 0) {
+            note = new int[nr];
+            for (int i = 0; i < nr; i++) {
+                note[i] = vector[i];
+            }
+        }
+        else {
+            note = nullptr;
+        }
+    }
+
+    int getNota(int index) const {
+        if (index >= 0 && index < nr_note) {
+            return note[index];
+        }
+        return -1; // valoare invalid?
+    }
+
+    int getNrNote() const {
+        return nr_note;
+    }
+
+    // Afi?are
+    void afiseaza() const {
+        cout << "Nume: " << numele << ", note: ";
+        for (int i = 0; i < nr_note; i++) {
+            cout << note[i] << " ";
+        }
+        cout << endl;
+    }
+};
+
+int main() {
+    Student s1("Ion", 3, 7);
+    Student s2 = s1;         // Constructor de copiere
+    Student s3("Ana", 2, 10);
+    s3 = s1;                 // Operator de atribuire
+
+    s1.afiseaza();
+    s2.afiseaza();
+    s3.afiseaza();
+
+    // Testare setNote
+    int vectorNou[] = { 9, 8, 10 };
+    s3.setNote(vectorNou, 3);
+    s3.setNume("Maria");
+    s3.afiseaza();
+
+    return 0;
+}

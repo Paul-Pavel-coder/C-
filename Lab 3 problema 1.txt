@@ -1,0 +1,37 @@
+#include <iostream>
+using namespace std;
+
+int Minim(int* tab, int poz, int len);
+
+int main() {
+	int minim;
+	int sir[] = { 2, -7, 1, 9,-3, 12 };
+	int n = sizeof(sir) / sizeof(int);
+
+	minim = Minim(sir, 0, n);
+	cout << "Minimul sirului este: " << minim << endl;
+
+
+};
+
+int Minim(int* tab, int poz, int len) {
+	int a, b;
+
+	if (len == 1) {
+		return *(tab + poz);
+	}
+	else {
+		a = Minim(tab, poz, len / 2);
+		b = Minim(tab, len / 2 + poz, len / 2 + len % 2);
+
+		if (a < b) {
+			return a;
+		}
+		else {
+			return b;
+		};
+	};
+
+
+
+};

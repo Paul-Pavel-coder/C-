@@ -1,0 +1,117 @@
+#include <iostream>
+#include <math.h>
+#include <string> 
+using namespace std;
+
+class Complex {
+private:
+	double re;
+	double im;
+	static int modul;
+
+public:
+	Complex(double re=0.0, double im=0.0) {
+		this->re = re;
+		this->im = im;
+		if (getModul()<1.0) {
+			modul++;
+		}
+	}
+
+	void setRe(double re) {
+		// Verific?m dac? obiectul are modul < 1 înainte de schimbare
+		bool before = (getModul() < 1.0);
+		this->re = re;
+		// Verific?m dac? obiectul are modul < 1 dup? schimbare
+		bool after = (getModul() < 1.0);
+
+		// Actualiz?m contorul în func?ie de schimbare
+		if (!before && after) modul++;
+		else if (before && !after) modul--;
+	}
+
+	double getRe() {
+		return re;
+	}
+
+	void setIm(double im) {
+		bool before = (getModul() < 1.0);
+		this->im = im;
+		bool after = (getModul() < 1.0);
+
+		if (!before && after) modul++;
+		else if (before && !after) modul--;
+	}
+
+	double getIm() {
+		return im;
+	}
+
+	string toString() {
+		return "(" + to_string(re) + ") " + " + " + "j*(" + to_string(im) + ")";
+	}
+
+	double getModul() const {
+		return sqrt(re * re + im * im);
+	}
+
+	friend Complex operator_plus(Complex, Complex);
+	friend Complex operator_minus(Complex, Complex);
+
+	static Complex plus(Complex c1, Complex c2) {
+		Complex l;
+		l.re = c1.re + c2.re;
+		l.im = c1.im + c2.im;
+		return l;
+	}
+
+	static Complex minus(Complex c1, Complex c2) {
+		Complex l;
+		l.re = c1.re - c2.re;
+		l.im = c1.im - c2.im;
+		return l;
+	}
+
+	static int getmodul() {
+		return modul;
+	}
+
+};
+
+int Complex::modul = 0;
+
+Complex operator_plus(Complex c1, Complex c2) {
+	Complex l;
+	l.re = c1.re + c2.re;
+	l.im = c1.im + c2.im;
+	return l;
+};
+
+Complex operator_minus(Complex c1, Complex c2) {
+	Complex l;
+	l.re = c1.re - c2.re;
+	l.im = c1.im - c2.im;
+	return l;
+};
+
+int main() {
+	Complex a, b, c;
+	a.setRe(10.);
+	a.setIm(20.);
+	b.setRe(20.);
+	b.setIm(30.);
+	c = operator_plus(a, b);
+	cout << "Suma este: " << c.getRe() << "+i*" << c.getIm() << endl;
+
+	Complex c1(0.5, 0.5);
+	Complex c2(1.0, 2.0);
+
+	Complex c3 = operator_plus(c1, c2);
+	Complex c4 = operator_minus(c2, c1);
+
+	cout << "c1: " << c1.toString() << endl;
+	cout << "c2: " << c2.toString() << endl;
+	cout << "c3 = c1 + c2: " << c3.toString() << endl;
+	cout << "c4 = c2 - c1: " << c4.toString() << endl;
+	cout << "Numar obiecte cu modul < 1: " << Complex::getmodul() << endl;
+};

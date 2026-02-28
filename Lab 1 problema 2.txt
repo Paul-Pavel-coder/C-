@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+struct Produs {
+	string denumire;
+	double pret;
+	int cantitate;
+};
+
+void Valoare_Produse(Produs* p);
+
+int main() {
+	Produs* p = new Produs[3];
+
+	p[0].denumire = "Cartofi";
+	p[0].pret = 9;
+	p[0].cantitate = 6;
+
+	p[1].denumire = "Morcovi";
+	p[1].pret = 16;
+	p[1].cantitate = 20;
+
+	p[2].denumire = "Paine";
+	p[2].pret = 6;
+	p[2].cantitate = 5;
+
+	Valoare_Produse(p);
+
+	delete[] p;
+};
+
+void Valoare_Produse(Produs* p) {
+	int i;
+	double val=0;
+	for (i = 0; i < 3; i++) {
+		val += p[i].pret*p[i].cantitate;
+	}
+	cout << "Valoarea produselor este de " << val << " lei" << endl;
+};

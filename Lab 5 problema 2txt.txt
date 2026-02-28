@@ -1,0 +1,88 @@
+#include <iostream>
+using namespace std;
+
+class Cerc{
+private:
+	double raza;
+	int x, y;
+
+public:
+	Cerc(int a = 0, int b = 0, double r = 1) {
+		x = a; y = b; 
+		if (r > 0) {
+			raza = r;
+		}
+		else {
+			raza = 1;
+			cout << "Raza trebuie sa fie pozitiva, astfel setez r=1!" << endl;
+		};
+	}
+
+	void setX(int a) {
+		x = a;
+	}
+
+	int getX() {
+		return x;
+	}
+
+	void setY(int b) {
+		y = b;
+	}
+
+	int getY() {
+		return y;
+	}
+
+	double setRaza(int r) {
+		if (r > 0) {
+			return raza = r;
+		}
+		else {
+			cout << "Raza trebuie sa fie pozitiva. Setez raza = 1." << endl;
+			return raza=1;
+		};
+	};
+
+	double getRaza() {
+		return raza;
+	}
+
+	int Lungime() {
+		return 2 * raza * 3.14;
+
+	}
+
+	int Arie() {
+		return 3.14 * raza * raza;
+	}
+};
+
+void Afisare(Cerc c) {
+	cout << "Datele cercului sunt:" << endl;
+	cout << "Raza: " << c.getRaza() << endl;;
+	cout << "Coordonatele x=" << c.getX() << " y=" << c.getY() << endl;
+	cout << "Lungimea: " << c.Lungime() << endl;
+	cout << "Aria: " << c.Arie() << endl << endl;
+
+};
+
+
+
+int main() {
+
+	Cerc c1;
+	Cerc c2(2, 4, 6);
+
+	Afisare(c1);
+	Afisare(c2);
+
+	c1.setX(3);
+	c1.setY(7);
+	Afisare(c1);
+
+	c2.setRaza(3);
+	Afisare(c2);
+
+	return 0;
+};

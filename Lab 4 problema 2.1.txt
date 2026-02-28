@@ -1,0 +1,41 @@
+#include <iostream>
+using namespace std;
+
+void sortIns(int* p, int n);
+
+bool compar(int a, int b) {
+    return a > b;
+}
+
+
+int main() {
+    int i;
+	int vect[] = { 2, -5, 25, 12, -4, 6 };
+    int n = sizeof(vect) / sizeof(int);
+
+    sortIns(vect, n);
+    cout << "Sortarea in ordine descrescatoare este: " << endl;
+    for (i = 0; i < n; i++) {
+        cout << vect[i] << " ";
+    };
+
+
+};
+
+void sortIns(int* p, int n)
+{
+    int i, j;
+    int temp;
+    for (i = 1; i < n; i++) {
+        temp = p[i];
+        for (j = i - 1; j >= 0; j--) {
+            if (compar(temp, p[j])) {
+                p[j + 1] = p[j];
+            }
+            else {
+                break;
+            };
+        };
+        p[j + 1] = temp;
+    };
+};

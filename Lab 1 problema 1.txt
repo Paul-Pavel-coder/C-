@@ -1,0 +1,44 @@
+#include <iostream>
+using namespace std;
+
+struct Complex {
+
+	double re;
+	double im;
+
+};
+
+Complex Aduna1(Complex c1, Complex c2);
+Complex Aduna2(Complex& c1, Complex& c2);
+
+int main() {
+
+	Complex z1 = { 2, 3 };
+	Complex z2 = { 4, 5 };
+
+	cout << "Numarul Complex 1 este:" << z1.re <<"+" << z1.im << endl;
+	cout << "Numarul Complex 2 este:" << z2.re << "+" << z2.im << endl;
+
+	Complex s1 = Aduna1(z1, z2);
+	cout << "Suma celor 2 numere adunate prin valoare este: " << s1.re << "+" << s1.im << endl;
+
+	Complex s2 = Aduna2(z1, z2);
+	cout << "Suma celor 2 numere adunate prin referinta este: " << s2.re << "+" << s2.im << endl;
+	
+
+};
+
+Complex Aduna1(Complex c1, Complex c2) {
+	Complex rezultat;
+	rezultat.re = c1.re + c2.re;
+	rezultat.im = c1.im + c2.im;
+	return rezultat;
+}
+
+Complex Aduna2(Complex& c1, Complex& c2) {
+	Complex rezultat;
+	rezultat.re = c1.re + c2.re;
+	rezultat.im = c1.im + c2.im;
+	return rezultat;
+
+}

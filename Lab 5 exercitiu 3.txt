@@ -1,0 +1,87 @@
+#include <iostream> 
+#include <string> 
+using namespace std;
+
+class Complex {
+	double re, im;
+public:
+	Complex(double x = 0.0, double y = 0.0) {
+		re = x;
+		im = y;
+	}
+	double modul() {
+		return sqrt(re * re + im * im);
+	}
+	void setRe(double real) {
+		re = real;
+	}
+	double getRe() {
+		return re;
+	}
+	void setIm(double imaginar) {
+		im = imaginar;
+	}
+	double getIm() {
+		return im;
+	}
+
+	Complex ad_complex(Complex c) {
+		Complex rez;
+		rez.im = (c.im + im);
+		rez.re = (c.re + re);
+		return rez;
+	}
+
+	string toString() {
+		return "(" + to_string(re) + ") " + " + " + "j*(" + to_string(im) + ")";
+	}
+
+	double faza() {
+		return atan2(im, re);
+	}
+
+	Complex scadere(Complex c) {
+		Complex s;
+		s.re = re - c.getRe();
+		s.im = im - c.getIm();
+		return s;
+
+	}
+
+};//class 
+
+void Afisare(Complex c) {
+	cout << "Parte reala: " << c.getRe() << endl;
+	cout << "Parte imaginara: " << c.getIm() << endl;
+	cout << "Modul: " << c.faza() << endl;
+	cout << "Faza: " << c.modul() << endl;
+
+}
+void Afisare1(Complex &c) {
+	cout << "Parte reala: " << c.getRe() << endl;
+	cout << "Parte imaginara: " << c.getIm() << endl;
+	cout << "Modul: " << c.modul() << endl;
+	cout << "Faza: " << c.faza() << endl;
+
+}
+
+
+int main() {
+	Complex c1;
+	c1.setRe(1.1);
+	c1.setIm(2.2);
+
+	Complex c2(-1.1, 0.5);
+
+	Complex c3;
+	c3 = c1.ad_complex(c2);
+	cout << endl << "Obiectul c3: " << c3.toString() << endl;
+	cout << "Modului obiectului c3: " << c3.modul() << endl;
+	cout << "Faza unui nr complex este: " << c3.faza() << endl;
+	Complex c4;
+	c4 = c3.scadere(c2);
+	cout << "Scaderea a 2 nr complexe: " << c4.toString() << endl;
+
+	Afisare(c2);
+	Afisare1(c2);
+}

@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+
+int Aranjari(int n, int k);
+
+int main() {
+	int n, k;
+
+	cin >> n >> k;
+	cout << "Aranjari de " << n << " luate de " << k << " ori este egal cu: " << Aranjari(n, k) << endl;
+
+};
+
+int Aranjari(int n, int k) {
+	if (k == 1) {
+		return n;
+	}
+	else {
+		return n * Aranjari(n-1, k-1);
+	}
+};

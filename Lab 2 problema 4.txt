@@ -1,0 +1,32 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+void mediiGauss(int n, double a0, double b0, double& an, double& bn) {
+    if (n == 0) {
+        an = a0;
+        bn = b0;
+    }
+    else {
+        double a_prev, b_prev;
+        mediiGauss(n - 1, a0, b0, a_prev, b_prev);
+        an = (a_prev + b_prev) / 2.0;
+        bn = sqrt(a_prev * b_prev);
+    }
+}
+
+int main() {
+    int n;
+    double a0, b0;
+    cout << "Introdu n, a0 si b0: ";
+    cin >> n >> a0 >> b0;
+
+    double an, bn;
+    mediiGauss(n, a0, b0, an, bn);
+
+    cout << "La pasul " << n << ":" << endl;
+    cout << "an = " << an << endl;
+    cout << "bn = " << bn << endl;
+
+    return 0;
+}
